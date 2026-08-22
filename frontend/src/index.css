@@ -1,0 +1,182 @@
+@import "@fontsource/sora/600.css";
+@import "@fontsource/sora/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+:root {
+  /* Color tokens — "ChatNova" palette */
+  --ink: #12142a;
+  --ink-light: #1d2044;
+  --ink-lighter: #262a54;
+  --ink-border: #2e3260;
+
+  --paper: #f7f6f2;
+  --paper-dim: #edebe4;
+  --paper-card: #ffffff;
+
+  --accent: #4c56f0;
+  --accent-hover: #3b44d6;
+  --accent-soft: #e8e9fd;
+
+  --mint: #21c99a;
+  --coral: #ff6152;
+
+  --text-dark: #191b2a;
+  --text-muted: #7b7e97;
+  --text-inverse: #f1f1f8;
+  --text-inverse-muted: #9ea1c4;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --shadow-soft: 0 8px 24px rgba(18, 20, 42, 0.08);
+  --shadow-card: 0 2px 10px rgba(18, 20, 42, 0.06);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: var(--paper);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: "Sora", "Inter", sans-serif;
+}
+
+.mono {
+  font-family: "IBM Plex Mono", monospace;
+}
+
+/* Custom scrollbar for chat/sidebar panes */
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--ink-border);
+  border-radius: 10px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Signature: waveform pulse used for live/online + loading states */
+@keyframes wave-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.waveform {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 14px;
+}
+.waveform span {
+  width: 3px;
+  height: 100%;
+  background: var(--mint);
+  border-radius: 2px;
+  animation: wave-pulse 1s ease-in-out infinite;
+  transform-origin: center;
+}
+.waveform span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.waveform span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* New message bubbles slide/fade in instead of popping in instantly */
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.bubble-in {
+  animation: bubble-in 0.22s ease-out;
+}
+
+/* Reaction chip pop when a reaction is added */
+@keyframes reaction-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.reaction-pop {
+  animation: reaction-pop 0.2s ease-out;
+}
+
+/* Active sidebar row gets a subtle scale-in on selection */
+@keyframes row-select {
+  from {
+    transform: scale(0.985);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.row-selected {
+  animation: row-select 0.15s ease-out;
+}
+
+/* Skeleton loading shimmer */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: 200px 0;
+  }
+}
