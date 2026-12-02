@@ -1,4 +1,5 @@
-# ChatNova
+# ChatNova<img width="959" height="423" alt="image" src="https://github.com/user-attachments/assets/d0e0da5c-69a7-407f-8500-47f6e9e5972a" />
+
 
 A real-time 1:1 chat app — React + Redux Toolkit on the frontend, Express +
 native WebSocket (`ws`) + MongoDB on the backend. Built for instant delivery,
@@ -25,6 +26,8 @@ edit/delete, pin/mute) that make a chat app feel finished.
   the tab isn't focused (skipped for muted conversations)
 - **Unread badge** in the browser tab title
 - JWT auth (access + refresh tokens), password hashing with bcrypt
+
+https://github.com/user-attachments/assets/860a79c2-252a-4e27-989d-09333ab8ab0e
 
 ## Stack
 
@@ -145,6 +148,7 @@ Every frame, in both directions, is `{ type, payload }`:
 | `message:edit` | client → server → all | `{ conversationId, messageId, text }` |
 | `message:delete` | client → server → all | `{ conversationId, messageId }` |
 | `read` | server → client | `{ conversationId, readByUserId }`, sent to the message's original sender when the recipient reads it |
+
 
 ## Notes & known limitations
 
