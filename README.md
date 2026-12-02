@@ -1,4 +1,5 @@
-# ChatNova
+# ChatNova<img width="959" height="423" alt="image" src="https://github.com/user-attachments/assets/d0e0da5c-69a7-407f-8500-47f6e9e5972a" />
+
 
 A real-time 1:1 chat app — React + Redux Toolkit on the frontend, Express +
 native WebSocket (`ws`) + MongoDB on the backend. Built for instant delivery,
@@ -128,6 +129,9 @@ them to see the real-time features in action.
 Protected routes expect `Authorization: Bearer <accessToken>`.
 
 ## WebSocket protocol
+<img 
+https://github.com/user-attachments/assets/4c41c4f7-e34d-44c4-81c6-47e1fa9f520e
+="957" height="437" alt="image" src="https://github.com/user-attachments/assets/5aa3b006-6625-4459-b859-728f20385648" />
 
 Connect to `ws://localhost:4000/ws?token=<accessToken>` (JWT passed as a
 query param, since browsers can't set custom headers on a WS handshake).
@@ -145,6 +149,10 @@ Every frame, in both directions, is `{ type, payload }`:
 | `message:edit` | client → server → all | `{ conversationId, messageId, text }` |
 | `message:delete` | client → server → all | `{ conversationId, messageId }` |
 | `read` | server → client | `{ conversationId, readByUserId }`, sent to the message's original sender when the recipient reads it |
+
+
+https://github.com/user-attachments/assets/860a79c2-252a-4e27-989d-09333ab8ab0e
+
 
 ## Notes & known limitations
 
