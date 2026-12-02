@@ -13,7 +13,7 @@ const required = (key, fallback) => {
 export const env = {
   nodeEnv: process.env.NODE_ENV || "development",
   port: Number(process.env.PORT || 4000),
-  mongoUri: required("MONGO_URI", "mongodb://127.0.0.1:27017/wavelength_chat"),
+  mongoUri: required("MONGO_URI", "mongodb://127.0.0.1:27017/chatNova"),
   jwtAccessSecret: required("JWT_ACCESS_SECRET", "dev_access_secret_change_me"),
   jwtRefreshSecret: required(
     "JWT_REFRESH_SECRET",
