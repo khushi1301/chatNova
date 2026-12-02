@@ -31,7 +31,7 @@ function normalizeMessage(m) {
     clientId: m.clientId,
     senderId: typeof m.senderId === 'object' ? m.senderId._id || m.senderId.id : m.senderId,
     text: m.text,
-    attachment: m.attachment,
+    attachment: m.attachment?.url ? m.attachment : null,
     replyTo: normalizeReplyTo(m.replyTo),
     reactions: (m.reactions || []).map((r) => ({
       userId: typeof r.userId === 'object' ? r.userId._id || r.userId.id : r.userId,
@@ -197,7 +197,7 @@ const chatSlice = createSlice({
         clientId: msg.clientId,
         senderId: msg.senderId,
         text: msg.text,
-        attachment: msg.attachment,
+        attachment: msg.attachment?.url ? msg.attachment : null,
         replyTo: normalizeReplyTo(msg.replyTo),
         reactions: [],
         editedAt: null,

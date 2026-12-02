@@ -159,10 +159,10 @@ export default function ChatWindow() {
   let lastDateKey = null;
 
   return (
-    <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-      <ChatHeader contact={headerContact} isTyping={isOtherTyping} />
+<Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0, height: '100%' }}>
+  <ChatHeader contact={headerContact} isTyping={isOtherTyping} />
 
-      <Box sx={{ flex: 1, overflowY: 'auto', px: 3, py: 2 }} className="scroll-thin">
+      <Box sx={{ flex: 1, minHeight: 0, overflowY: 'auto', px: 3, py: 2 }} className="scroll-thin">
         {!conversation.messagesLoaded ? (
           <MessageSkeleton />
         ) : (

@@ -60,7 +60,7 @@ export default function MessageInput({ onSend, onTyping, replyingTo, replySender
   useEffect(() => () => clearTimeout(typingTimeout.current), []);
 
   return (
-    <Box sx={{ borderTop: '1px solid var(--paper-dim)', bgcolor: 'var(--paper-card)' }}>
+    <Box sx={{ flexShrink: 0, borderTop: '1px solid var(--paper-dim)', bgcolor: 'var(--paper-card)' }}>
       {replyingTo && (
         <Box
           sx={{

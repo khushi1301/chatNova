@@ -29,7 +29,7 @@ function isImageAttachment(attachment) {
 }
 
 function AttachmentPreview({ attachment, apiOrigin }) {
-  if (!attachment) return null;
+  if (!attachment || !attachment.url) return null;
   const fullUrl = attachment.url?.startsWith('http') ? attachment.url : `${apiOrigin}${attachment.url}`;
 
   if (isImageAttachment(attachment)) {

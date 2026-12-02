@@ -44,8 +44,10 @@ export default function ChatHeader({ contact, isTyping }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        px: 3,
+        pl: 3,
+        pr: 13,
         py: 1.75,
+        flexShrink: 0,
         borderBottom: '1px solid var(--paper-dim)',
         bgcolor: 'var(--paper-card)',
       }}

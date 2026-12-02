@@ -19,8 +19,8 @@ export async function handleMessage(ws, payload) {
     conversationId,
     senderId,
     text: message.text,
-    attachment: message.attachment,
-    replyTo: message.replyTo,
+    attachment: message.attachment?.url ? message.attachment : null,
+    replyTo: message.replyTo?.messageId ? message.replyTo : null,
     createdAt: message.createdAt,
     status: message.status,
   };
